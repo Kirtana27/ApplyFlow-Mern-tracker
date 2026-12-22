@@ -161,11 +161,11 @@ npm run build
 npm run test:ui
 ```
 
-The browser script starts its own isolated MongoDB process, adds fictional data, tests the real frontend/API/database flow and closes its resources. It does not access the user's configured database. See [test report](docs/TESTING.md).
+The browser script starts its own isolated MongoDB process, adds fictional data, tests the real frontend/API/database flow and closes its resources. It does not access the user's configured database. See [test report](docs/TESTING.md), including the dependency security upgrade and Windows/Atlas manual checks.
 
 ## Screenshots
 
-Actual browser screenshots using fictional records in the isolated test database:
+Actual browser screenshots using fictional records in the isolated test database. The application was also verified on Windows using MongoDB Atlas; see the [live Windows dashboard](docs/code0-evidence/09_windows_atlas_dashboard.webp).
 
 ![Dashboard with six applications, totals, and upcoming deadlines](docs/screenshots/dashboard.png)
 
@@ -175,9 +175,17 @@ Actual browser screenshots using fictional records in the isolated test database
 
 ## AI development experience — Code0
 
-The Frigga Cloud assessment explicitly requires 3–5 actual development activities using the Code0 VS Code extension. This submission candidate's core implementation was developed with assistance from ChatGPT and tested independently using automated checks. Code0 activities on this new repository must be performed in VS Code before submission, recorded with real outcomes and verified against the code or test results. Earlier Code0 provider initialization issues are not evidence of successful AI code generation.
+Code0 was used on the public ApplyFlow repository at revision `4c01b3e` during a Windows VS Code review. Four inspection activities provided useful information; the attempted interactive AI review was blocked by a Windows sandbox/IPC startup failure.
 
-See [Code0 activity log](docs/CODE0_ACTIVITY_LOG.md) for the planned checks and evidence fields. No successful Code0 activity has been invented.
+| Code0 activity | Result and independent verification |
+| --- | --- |
+| Git Tree and commit review | Confirmed 30 committed files and matching main/origin/main; cross-checked Git output and secret-file exclusion. |
+| Module/file dependency analysis | Inspected architecture (7 module nodes, 14 file nodes); checked selected import relationships in source. |
+| Third-party dependency review | Inspected external package relationships; cross-checked manifests and imports, separately ran npm audit and dependency regression tests. |
+| Read-only AI code review | Attempted validation and route review; sandbox initialization failed. Independently reviewed handlers, validation and tests. No AI answer generated. |
+| Functions route discovery | Inspected Express feature grouping and detected routes; checked actual endpoints against source. Naming failed with spawn EINVAL. |
+
+See [complete Code0 activity log and screenshots](docs/CODE0_ACTIVITY_LOG.md) for the exact prompt, observed results, independent checks, evidence and limitations. The application was developed with ChatGPT assistance; no successful Code0 code generation is claimed.
 
 ## Known limitations
 

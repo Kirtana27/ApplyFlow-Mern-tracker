@@ -1,17 +1,16 @@
-# Candidate handover checklist
+# Submission verification and reproduction
 
-1. Extract the ZIP, open the **applyflow** folder in VS Code, and follow the README's local run instructions. Configure server/.env locally. Never commit that file.
-2. Verify your own database by adding an application and reloading the browser, then editing/deleting it. Run npm test if the platform can launch the isolated test MongoDB binary.
-3. Initialize Git from the project root:
-   ```powershell
-   git init
-   git add .
-   git status
-   git commit -m "Build ApplyFlow MERN application"
-   git branch -M main
-   ```
-   Verify **server/.env** and node_modules are NOT staged. If git status shows credentials, stop and fix before committing.
-4. In VS Code Source Control, choose Publish Branch / Publish to GitHub and select a **public** repository named applyflow-mern-tracker. Alternatively, create an empty public GitHub repository in your account, copy its actual HTTPS URL, add it as origin and push main. The repo contains source and fictional screenshots only. Verify the resulting public URL in a private browser window.
-5. Use the installed Code0 extension in this project. Complete 3–5 real activities from docs/CODE0_ACTIVITY_LOG.md and record actual results: screenshots, tool prompt/action, independently inspected source/test, outcome, and limitations. Explicitly approve repository indexing only after checking the metadata-sharing scope. Never share server/.env or a screenshot containing credentials.
-6. Update README's Code0 section and the activity log with your observed results, then commit and push. Do not claim a successful AI response if it failed.
-7. Reply to the assessment email with the verified public repo URL. Required README should contain project description, features, technology, architecture, setup/run instructions, screenshots, and real Code0 usage evidence. Live hosting is optional unless the hiring team explicitly requests it; this prototype has no authentication and should not be publicly exposed.
+Public source repository: https://github.com/Kirtana27/ApplyFlow-Mern-tracker
+
+## Reproduce the app
+
+Follow [README](../README.md). Configure the database connection in an ignored server/.env file using your own local or Atlas database. Do not commit credentials. Run npm ci, npm run dev, optionally npm run seed with an empty demo database. The app is intentionally local-only and has no authentication.
+
+## Verification
+
+- Initial Git commit 4c01b3e was pushed to main. The Git Tree and Git output confirmed scope and tracking.
+- The selected repository's Code0 Git Tree, module/file graph, third-party graph and Functions route trace are documented in [Code0 activity log](CODE0_ACTIVITY_LOG.md). The Codex AI review and feature naming failed; those limitations are recorded rather than claiming generated results.
+- [Testing report](TESTING.md) records real automated and Windows manual checks plus the dependency upgrade and audit.
+- Source code, fictional screenshots, dependency lockfile and documentation are shareable. The database credentials and node_modules are not committed.
+
+The README includes setup, architecture, core workflows, API, actual screenshot evidence and honest Code0 usage reflection.
